@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f5c59" />
+  <title>Gaudí</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/trencadis.jpg" />
+  <link rel="apple-touch-icon" href="assets/trencadis.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <main class="screen screen-home active" id="homeScreen" aria-label="Portada">
+      <section class="hero-card">
+        <div class="hero-art" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="eyebrow">Juego web interactivo</p>
+          <h1>Gaudí</h1>
+          <p class="hero-text">
+            Explora cinco puzles deslizantes inspirados en elementos clave de la arquitectura de Antoni Gaudí.
+            Observa, reordena y completa cada imagen.
+          </p>
+          <button class="primary-button" id="enterButton">Entrar</button>
+        </div>
+      </section>
+    </main>
+
+    <main class="screen screen-menu" id="menuScreen" aria-label="Selección de niveles">
+      <header class="top-bar">
+        <div>
+          <p class="eyebrow">Selección de niveles</p>
+          <h2>Niveles</h2>
+        </div>
+      </header>
+      <section class="levels-grid" id="levelsGrid"></section>
+    </main>
+
+    <main class="screen screen-game" id="gameScreen" aria-label="Juego">
+      <header class="top-bar game-top-bar">
+        <button class="ghost-button" id="backToMenuButton">← Menú</button>
+        <div class="game-title-block">
+          <p class="eyebrow" id="gameSubtitle">Nivel</p>
+          <h2 id="gameTitle">Gaudí</h2>
+        </div>
+        <button class="ghost-button" id="restartButton">Reiniciar</button>
+      </header>
+
+      <section class="game-layout">
+        <aside class="info-panel">
+          <div class="info-card">
+            <span class="info-label">Cuadrícula</span>
+            <strong class="info-value" id="gridValue">4 x 4</strong>
+          </div>
+          <div class="info-card">
+            <span class="info-label">Tiempo</span>
+            <strong class="info-value" id="timeValue">00:00</strong>
+          </div>
+          <div class="info-card">
+            <span class="info-label">Movimientos</span>
+            <strong class="info-value" id="movesValue">0</strong>
+          </div>
+          <div class="description-card" id="descriptionCard"></div>
+        </aside>
+
+        <section class="board-section">
+          <div class="board-frame">
+            <div id="puzzleBoard" class="puzzle-board" aria-live="polite"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="completionModal" role="dialog" aria-modal="true" aria-labelledby="completionTitle">
+    <div class="completion-modal">
+      <p class="eyebrow">Resultado</p>
+      <h3 id="completionTitle">Nivel completado</h3>
+      <div class="result-grid">
+        <div class="result-item">
+          <span>Tiempo</span>
+          <strong id="finalTime">00:00</strong>
+        </div>
+        <div class="result-item">
+          <span>Movimientos</span>
+          <strong id="finalMoves">0</strong>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="ghost-button" id="completionMenuButton">Volver al menú</button>
+        <button class="primary-button" id="nextLevelButton">Siguiente nivel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
